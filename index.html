@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hari & Pasaran Jawa Lengkap</title>
+
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Hari & Pasaran Jawa</h1>
+    <div class="clock" id="clock"></div>
+    <div id="tanggal" class="result"></div>
+    <div id="hariJawa" class="highlight"></div>
+    <div id="neptu" class="result"></div>
+    <div id="weton" class="result"></div>
+    <div id="arti" class="result"></div>
+    <div class="footer"></div>
+</div>
+
+<script>
+const namaHari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+const pasaran = ["Legi","Pahing","Pon","Wage","Kliwon"];
+
+const neptuHari = {
+    "Minggu":5,"Senin":4,"Selasa":3,
+    "Rabu":7,"Kamis":8,"Jumat":6,"Sabtu":9
+};
+
+const neptuPasaran = {
+    "Legi":5,"Pahing":9,"Pon":7,"Wage":4,"Kliwon":8
+};
+
+function artiWeton(total){
+    if(total <= 7) return "Karakter lembut & penuh empati.";
+    if(total <= 11) return "Cerdas, bijaksana & berjiwa pemimpin.";
+    if(total <= 15) return "Kuat, pekerja keras & disegani.";
+    return "Berwibawa, berpengaruh & penuh tanggung jawab.";
+}
+
+function updateClock(){
+    const now = new Date();
+    document.getElementById("clock").innerText =
+        now.toLocaleTimeString("id-ID");
+}
+setInterval(updateClock,1000);
+updateClock();
+
+function hitungHariJawa(){
+    const today = new Date();
+
+    document.getElementById("tanggal").innerText =
+        today.toLocaleDateString("id-ID", {
+            weekday:'long', year:'numeric', month:'long', day:'numeric'
+        });
+
+    const baseDate = new Date(1970,0,1); // Kamis Wage
+    const selisihHari = Math.floor((today - baseDate)/(1000*60*60*24));
+    const indexPasaran = (selisihHari + 3) % 5;
+
+    const hariIni = namaHari[today.getDay()];
+    const pasaranHariIni = pasaran[indexPasaran];
+    const totalNeptu = neptuHari[hariIni] + neptuPasaran[pasaranHariIni];
+
+    document.getElementById("hariJawa").innerText =
+        hariIni + " " + pasaranHariIni;
+
+    document.getElementById("neptu").innerText =
+        `Neptu: ${neptuHari[hariIni]} + ${neptuPasaran[pasaranHariIni]} = ${totalNeptu}`;
+
+    document.getElementById("weton").innerText =
+        "Weton: " + hariIni + " " + pasaranHariIni;
+
+    document.getElementById("arti").innerText =
+        "Makna: " + artiWeton(totalNeptu);
+}
+
+hitungHariJawa();
+</script>
+
+</body>
+</html>
